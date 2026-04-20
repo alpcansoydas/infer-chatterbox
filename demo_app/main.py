@@ -36,8 +36,9 @@ tts_service = StreamingTTSService(device=os.getenv("CHATTERBOX_DEVICE", "cuda"))
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(
-        "index.html",
-        {"request": request, "device": tts_service.device},
+        request=request,
+        name="index.html",
+        context={"request": request, "device": tts_service.device},
     )
 
 
