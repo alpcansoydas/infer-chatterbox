@@ -75,7 +75,8 @@ class StreamingTTSService:
                     ),
                     start=1,
                 ):
-                    audio_chunks.append(audio_chunk.detach().cpu())
+                    audio_chunk_cpu = audio_chunk.detach().cpu()
+                    audio_chunks.append(audio_chunk_cpu)
 
                     if ttft_seconds is None:
                         ttft_seconds = (
@@ -93,8 +94,10 @@ class StreamingTTSService:
 
                     publish(
                         {
-                            "type": "progress",
+                            "type": "audio_chunk",
                             "chunks_generated": chunk_index,
+                            "sample_rate": model.sr,
+                            "audio_chunk_base64": self._encode_chunk(audio_chunk_cpu),
                         }
                     )
 
@@ -143,3 +146,8 @@ class StreamingTTSService:
             return temp_path.read_bytes()
         finally:
             temp_path.unlink(missing_ok=True)
+
+    @staticmethod
+    def _encode_chunk(audio_chunk: torch.Tensor) -> str:
+        pcm_chunk = audio_chunk.squeeze(0).to(dtype=torch.float32).contiguous().numpy()
+        return base64.b64encode(pcm_chunk.tobytes()).decode("ascii")
