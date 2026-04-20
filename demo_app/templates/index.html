@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chatterbox Streaming Demo</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="panel">
+        <h1>Chatterbox Streaming Demo</h1>
+        <p class="subtle">
+          FastAPI demo running streamed voice cloning on <strong>{{ device }}</strong>.
+        </p>
+
+        <form id="generation-form" class="stack">
+          <label class="field">
+            <span>Text to synthesize</span>
+            <textarea id="text" name="text" rows="5" required>
+This streaming synthesis will use a custom voice from the reference audio file.</textarea
+            >
+          </label>
+
+          <label class="field">
+            <span>Reference voice audio</span>
+            <input id="audio-prompt" name="audio_prompt" type="file" accept="audio/*,.wav" required />
+          </label>
+
+          <div class="grid">
+            <label class="field">
+              <span>Chunk size</span>
+              <input id="chunk-size" name="chunk_size" type="number" min="1" max="200" value="25" />
+            </label>
+
+            <label class="field">
+              <span>Exaggeration</span>
+              <input id="exaggeration" name="exaggeration" type="number" min="0" max="2" step="0.1" value="0.7" />
+            </label>
+
+            <label class="field">
+              <span>CFG weight</span>
+              <input id="cfg-weight" name="cfg_weight" type="number" min="0" max="1" step="0.1" value="0.3" />
+            </label>
+
+            <label class="field">
+              <span>Temperature</span>
+              <input id="temperature" name="temperature" type="number" min="0.1" max="1.5" step="0.1" value="0.8" />
+            </label>
+          </div>
+
+          <button id="submit-button" type="submit">Start Streaming Generation</button>
+        </form>
+      </section>
+
+      <section class="panel stack">
+        <h2>Live Metrics</h2>
+
+        <div class="metric-grid">
+          <article class="metric-card">
+            <span class="metric-label">TTFT / first chunk</span>
+            <strong id="ttft-value">-</strong>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Full generation time</span>
+            <strong id="total-time-value">-</strong>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Chunks generated</span>
+            <strong id="chunk-count-value">0</strong>
+          </article>
+        </div>
+
+        <div class="stack">
+          <div>
+            <span class="metric-label">Status</span>
+            <p id="status-message" class="status-message">Idle.</p>
+          </div>
+
+          <div>
+            <span class="metric-label">Output audio</span>
+            <audio id="audio-player" controls></audio>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
