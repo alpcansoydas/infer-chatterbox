@@ -12,18 +12,26 @@ Minimal FastAPI demo UI for Chatterbox streaming voice cloning.
 
 ## Setup
 
-Install the Chatterbox package in your own environment first, for example:
+There are two supported install paths.
+
+### Option 1: Single requirements install
+
+This installs the FastAPI demo plus the published `chatterbox-streaming` package:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Option 2: Local editable Chatterbox clone
+
+If you specifically want the upstream repo in editable mode:
 
 ```bash
 git clone https://github.com/davidbrowne17/chatterbox-streaming.git
 cd chatterbox-streaming
 pip install -e .
-```
-
-Then install the lightweight web UI dependencies from this repo:
-
-```bash
-pip install -r requirements.txt
+cd /path/to/infer-chatterbox
+pip install fastapi jinja2 pydantic "uvicorn[standard]"
 ```
 
 If you want to override the default device, set:
@@ -45,3 +53,4 @@ Open [http://localhost:8000](http://localhost:8000).
 - The UI sends the reference audio file over a WebSocket for a single demo-style workflow.
 - TTFT here is measured as time to the first streamed audio chunk, which is the most practical streaming latency signal exposed by the model API.
 - The first request may be slower because the Chatterbox model loads lazily.
+- `requirements.txt` currently targets `chatterbox-streaming==0.1.2`, whose published runtime dependencies include the matching `torch` and `torchaudio` versions.
